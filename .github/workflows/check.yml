@@ -1,0 +1,29 @@
+name: check the coverings, the formulas and the examples
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.x"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: First program, short form with the covering for 5/12
+        run: python3 verify.py
+      - name: Second program, short form with the covering for 5/12
+        run: python3 second_check.py
+      - name: First program with the covering for 41/100
+        run: python3 verify.py full
+      - name: Second program with the covering for 41/100
+        run: python3 second_check.py full

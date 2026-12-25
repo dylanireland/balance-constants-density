@@ -1,0 +1,635 @@
+% Every rational number in [0.41,1/2] is a balance constant. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every rational number in [0.41,1/2] is a balance constant}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Every rational number in $[0.41,1/2]$ is a balance constant]{Every rational number in $[0.41,\frac12]$ is a balance constant}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{06A07, 11A55, 28A80}
+\keywords{balance constant, linear extension, 1/3-2/3 conjecture, partial order of width two, continued fraction}
+
+\begin{document}
+
+\begin{abstract}
+The balance constant of a finite partial order $P$ is the largest $b$ such that some two elements of $P$ occur in each of their
+two orders with probability at least $b$ in a random linear extension. Brightwell asked in 1999 whether these numbers are dense in
+an interval $(1/2-\epsilon,1/2)$ and whether they contain all rational numbers of some interval, also for width two and for infinite
+thin partial orders. We prove that every rational number in $[0.41,1/2]$ is the balance constant of a finite partial order of width
+two, that these constants are dense in $(2/5,1/2)$, and that every real number in $[0.395,1/2]$ is the balance constant of an infinite
+thin partial order. By a theorem of Aires it follows that for all large $w$ the balance constants of width $w$ are the rational
+numbers of an interval with right end $1/2$, except possibly its left end. This answers a part of a question of Sah. The proofs write
+vectors of two integers as products of small matrices, as in the Euclidean algorithm. That a suitable matrix always exists is a
+finite covering statement, which two programs with separate code checked in whole numbers. For $(0.49,1/2)$ we also prove density
+without a computer, with continued fractions and Newhouse's gap lemma.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Balance constants}
+
+Let $P$ be a finite partial order. A \emph{linear extension} of $P$ is a linear order of its elements that contains all
+relations of $P$. We choose one of them uniformly at random and write $\Pro(x\prec y)$ for the probability that $x$
+comes before $y$. The \emph{balance constant} of $P$ is
+\[
+  b(P)=\max_{x\ne y}\,\min\{\Pro(x\prec y),\Pro(y\prec x)\},
+\]
+and $b(P)=0$ if $P$ has only one element. So $0\le b(P)\le\frac12$. The $1/3$-$2/3$ conjecture, which was made by
+Kislitsyn, Fredman and Linial independently, says that $b(P)\ge\frac13$ if $P$ is not a chain. See the surveys \cite{Br99} and
+\cite[Section~13]{CPsurvey}. Linial \cite{Lin} proved it for width two, where the \emph{width} is the largest number of pairwise incomparable
+elements. Heilman \cite{Hei} announced a proof of the whole conjecture in December 2026, and the preprints \cite{Agu,ABCH} announce stronger
+statements. We have not checked these proofs, and our results do not depend on them.
+
+\subsection{The questions}
+
+Let $\B$ be the set of the balance constants of all finite partial orders, and $\B_w$ the set of those of width $w$. In
+Section~4.4 of \cite{Br99}, on page 49, Brightwell asks the following question, which we quote.
+\begin{quote}
+Is the set $\B$ dense in some interval $(\frac12-\epsilon,\frac12)$?
+\end{quote}
+If so, what is the largest such $\epsilon$? Could $\B$ even contain every rational number of some interval? The same is
+asked for $\B_2$ and for the set $\B'$ of the balance constants of all \emph{thin} partial orders. A finite or infinite
+partial order is thin if for some number $k$ every element is incomparable to at most $k$ others \cite[Section~1]{Br99}. If the
+incomparability graph of an infinite thin partial order is connected, then $\Pro(x\prec y)$ is the limit of the
+probabilities in an increasing sequence of finite convex subsets whose union is the partial order. This limit exists and
+does not depend on the sequence \cite{Br88}. In general the partial order is a linear sum of such partial orders, and the
+probabilities are taken in the summands. The balance constant is the supremum of $\min\{\Pro(x\prec y),\Pro(y\prec x)\}$ over all
+incomparable pairs. The smallest positive number in $\B'$ is $(5-\sqrt5)/10=0.276\dots$ \cite[Theorem~1.4]{BFT}. Later Sah
+\cite[Question~5.5]{Sah} asked what can be said in general about the topologies of $\B$ and $\B_w$.
+
+What is known concerns mostly the lower end of these sets. There is a gap above $\frac13$, for width two by a theorem of
+Sah \cite[Theorem~1.4]{Sah} and in general by the preprints \cite{Agu,ABCH}. By a preprint of Ye \cite{Ye} the elements of $\B_2$
+other than $\frac13$ are larger than $0.34884237\dots$, and this number is a limit point of $\B_2$. For two classes of finite partial
+orders there are preprints which show that $\frac12$ is the only limit point of the balance constants: the series-parallel ones
+\cite[Proposition~11]{Hug} and those whose cover graph is a forest \cite{Cor}. Schubr \cite{Sch} shows that a class which is closed under
+taking induced suborders has a limit point below $\frac12$ if and only if it contains all Fibonacci partial orders, and that $(3-\sqrt5)/2$ is
+a limit point then. We know of no earlier result on density or on rational numbers.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:rational}
+Every rational number $p$ with $\frac{41}{100}\le p\le\frac12$ is the balance constant of a finite partial order of width two. If
+$q$ is the denominator of $p$, then there is such a partial order with $O((\log q)^2)$ elements, and every partial
+order of width two with this balance constant has at least $\log_2q$ elements.
+\end{theorem}
+
+The balance constants of finite partial orders are rational. So in this interval $\B$ and $\B_2$ consist exactly of the rational numbers.
+The next theorem goes a little further down.
+
+\begin{theorem}\label{thm:dense}
+The set $\B_2$, and hence $\B$, is dense in the interval $(\frac25,\frac12)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:real}
+Every real number in the interval $[\frac{79}{200},\frac12]$ is the balance constant of an infinite thin partial order of width two.
+\end{theorem}
+
+\begin{corollary}\label{cor:width}
+For $w\ge2$ let $\beta_w=\inf\B_w$. Then $\beta_w<\frac12$, and $\B_w$ contains every rational number $p$ with
+$\beta_w<p\le\frac12$ and $p\ge\frac{41}{100}$. For all sufficiently large $w$ the set $\B_w$ consists of the rational numbers in
+$(\beta_w,\frac12]$ and possibly the number $\beta_w$.
+\end{corollary}
+
+So the first and the third question have the answer yes for all three sets, and $\epsilon$ is at least $\frac1{10}$. The last statement
+of the corollary uses the theorem of Aires \cite[Theorem~1]{Aires}, conjectured by Kahn and Saks, that $b(P)$ tends to $\frac12$ if the
+width of $P$ tends to infinity.
+
+\emph{What rests on a computation.} The proofs of the three theorems use two finite covering statements,
+Propositions~\ref{prop:cover} and~\ref{prop:flat}, which were checked by computer in whole numbers. For
+Theorem~\ref{thm:rational} this is a statement about $152$ small matrices and about two million intervals. If one is content with
+$\frac5{12}$ in place of $\frac{41}{100}$, then the $60$ words listed in Section~\ref{sec:cover} and $363670$ intervals are enough. Each statement was
+checked by two programs with separate code. Theorems~\ref{thm:dense} and~\ref{thm:real} need a smaller one, with $136$ words and $2224$ intervals. In Section~\ref{sec:hand} we prove without a computer that Theorems~\ref{thm:dense}
+and~\ref{thm:real} are true for the interval $(0.49,\frac12)$.
+
+\emph{The method.} Partial orders of width two are regions of lattice paths. Kravitz and Sah \cite[Section~3]{KS} used the narrowest
+regions, with two points on every antidiagonal, to show that every positive integer is the number of linear extensions of a small partial
+order. They found that these numbers are given by the Stern-Brocot tree. In the form of Chan and Pak \cite[Theorem~1.6]{CP}: for coprime
+positive integers $c<d$ there is a partial order $P$ of width two with $d$ linear extensions and a minimal element $x$ such that $P-x$ has $c$ linear
+extensions, and the number of elements of $P$ is the sum of the partial quotients of $c/d$. They also treat generalized continued fractions. Here
+we need the probabilities of all pairs. They depend on two ratios, one from each side. We prescribe both ratios for one pair in the
+middle, and then we have to end the region on both sides in such a way that the ratios come out exactly and all other pairs are less balanced. The Euclidean
+algorithm does the first, but large partial quotients give balanced pairs. We avoid them with regions that have three to five points on some
+antidiagonals.
+
+\section{Strips}\label{sec:strips}
+
+A \emph{strip} is a sequence of intervals $I_0,\dots,I_n$ of integers, $I_k=[l_k,r_k]$ and $n\ge2$, with $I_0=\{0\}$, $I_n=\{s\}$, $l_k<r_k$ for $0<k<n$, and
+such that $l_{k+1}-l_k$ and $r_{k+1}-r_k$ are $0$ or $1$ for all $k$. A \emph{path} in the strip is a sequence $i_0,\dots,i_n$ with $i_k\in I_k$ and
+$i_{k+1}-i_k\in\{0,1\}$. Let $t=n-s$.
+
+\begin{lemma}\label{lem:strip}
+There is a partial order $P$ of width two with the elements $x_1<\dots<x_s$ and $y_1<\dots<y_t$ whose linear extensions
+correspond to the paths in the strip: $i_k$ is the number of elements $x$ among the first $k$ elements. For $k=i+j-1$ the elements $x_i$ and
+$y_j$ are incomparable exactly if $l_k<i\le r_k$, and then $y_j$ comes before $x_i$ exactly if $i_k<i$.
+\end{lemma}
+
+\begin{proof}
+An order of the $n$ elements that contains the two chains is the same as a sequence $0=i_0,\dots,i_n=s$ with steps $0$ or $1$. Let $k=i+j-1$. If $i_k<i$, then
+at least $j$ elements $y$ are among the first $k$, and $y_j$ comes before $x_i$. If $i_k\ge i$, then at most $j-1$ elements $y$ are among them, and $x_i$ comes
+before $y_j$. We call this $(*)$.
+
+Consider the two chains and the relations $x_i<y_j$ if $i\le l_k$ and $y_j<x_i$ if $i>r_k$, where $k=i+j-1$. By $(*)$ the order given by a path in the
+strip satisfies them. Since the ends of the intervals grow by $0$ or $1$, every point $i$ of $I_k$ with $k<n$ has $i$ or $i+1$ in $I_{k+1}$, and every point $i$ of $I_k$ with
+$k>0$ has $i$ or $i-1$ in $I_{k-1}$. So every point of the strip lies on a path. In particular the relations have no cycle, and they generate a partial order $P$.
+
+Conversely, let an order satisfy the relations, and suppose that $i_k<l_k$ for some $k$. Put $i=i_k+1$ and $j=k-i_k$. Then $i\le l_k\le s$, $j\ge1$ because of $l_k\le k$, and $j\le t$
+because $j$ is the number of elements $y$ among the first $k$. So $x_i<y_j$ is one of the relations, but by $(*)$ $y_j$ comes before $x_i$. If $i_k>r_k$, put
+$i=i_k$ and $j=k+1-i_k$. Then $j\ge1$, and $j\le t$ because of $r_k\ge s-(n-k)$. So $y_j<x_i$ is one of the relations, but by $(*)$ $x_i$ comes before $y_j$. Both are contradictions. Hence the
+linear extensions of $P$ are the paths.
+
+If $l_k<i\le r_k$, then $i-1$ and $i$ lie in $I_k$, there are paths through both points, and by $(*)$ $x_i$ and $y_j$ are incomparable. Otherwise they are comparable.
+The width is two because $I_1=\{0,1\}$.
+\end{proof}
+
+We call $(k,i)$ with $0<k<n$ and $l_k<i\le r_k$ a \emph{pair of level $k$}. So $b(P)$ is the maximum of $\min\{\Pro(i_k<i),\Pro(i_k\ge i)\}$ over all pairs, for a random path.
+
+\emph{Example.} Figure~\ref{fig:strip} shows the strip $\{0\},[0,1],[1,2],[2,3],[2,4],[3,5],[4,5],\{5\}$. Its partial order consists of the chains
+$x_1<\dots<x_5$ and $y_1<y_2$ and the relation $x_2<y_2$. If $y_2$ comes directly after $m$ of the elements $x$, $2\le m\le5$, then there are $m+1$ places for $y_1$. So there are
+$3+4+5+6=18$ linear extensions. The element $y_1$ comes before $x_1,\dots,x_5$ in $4,8,12,15,17$ of them, and $y_2$ comes before $x_3,x_4,x_5$ in $3,7,12$ of them. The number that
+is nearest to $9$ is $8$. So the balance constant is $\frac8{18}=\frac49$. In Section~\ref{sec:proof} we show how one finds this partial order from the number $\frac49$.
+
+\begin{figure}
+\begin{tikzpicture}[scale=0.8,every node/.style={font=\footnotesize}]
+\begin{scope}
+\draw[gray] (0,0)--(5,0)--(5,2)--(2,2)--(2,1)--(0,1)--cycle;
+\draw[gray] (1,0)--(1,1) (2,0)--(2,1)--(5,1) (3,0)--(3,2) (4,0)--(4,2);
+\draw[line width=1.4pt] (0,0)--(1,0)--(1,1)--(3,1)--(3,2)--(5,2);
+\foreach \x/\y in {0/0,1/0,2/0,3/0,4/0,5/0,0/1,1/1,2/1,3/1,4/1,5/1,2/2,3/2,4/2,5/2} \fill (\x,\y) circle (2pt);
+\node[below left] at (0,0) {$(0,0)$};
+\node[above right] at (5,2) {$(5,2)$};
+\node[below] at (2,0) {lower};
+\node[above] at (1,1) {upper};
+\end{scope}
+\begin{scope}[shift={(9.2,-0.6)}]
+\draw (0,0)--(0,3.6);
+\draw (1.6,0.9)--(1.6,2.7);
+\draw (0,0.9)--(1.6,2.7);
+\foreach \j in {1,2,3,4,5} \fill (0,0.9*\j-0.9) circle (2pt) node[left] {$x_\j$};
+\fill (1.6,0.9) circle (2pt) node[right] {$y_1$};
+\fill (1.6,2.7) circle (2pt) node[right] {$y_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the strip of the example, where $i_k=i$ is drawn as the point $(i,k-i)$. The thick path is the linear extension $x_1y_1x_2x_3y_2x_4x_5$. The upper and
+the lower point of level $2$ are marked. Right: the Hasse diagram of its partial order, which has the balance constant $\frac49$.}\label{fig:strip}
+\end{figure}
+
+\section{Words and odds}
+
+The four letters $U,L,E,F$ change an interval $[l,r]$ into $[l,r]$, $[l+1,r+1]$, $[l,r+1]$ and $[l+1,r]$. A \emph{word} is a sequence of letters which, started at $[0,1]$, gives
+only intervals with at least two points and ends with an interval of two points. In an interval of two points we call the smaller point the upper one and the larger point the lower one. Let
+$M(W)=\bigl(\begin{smallmatrix}m_{11}&m_{12}\\ m_{21}&m_{22}\end{smallmatrix}\bigr)$ be the matrix of the numbers of paths from the upper and the lower point at the beginning (rows) to the upper and the
+lower point at the end (columns). So $M(WW')=M(W)M(W')$, and for example
+\[
+  M(U)=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad M(L)=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad M(EF)=\begin{pmatrix}2&1\\1&2\end{pmatrix},\quad
+  M(ELF)=\begin{pmatrix}3&1\\3&3\end{pmatrix}.
+\]
+A pair inside $W$ is a pair $(k,i)$ of a level $k$ between the first and the last one. Let $N=N(W,k,i)$ be the matrix that only counts the paths with $i_k<i$. For positive numbers $s$ and $t$ let
+\[
+  W[t]=\frac{m_{11}t+m_{12}}{m_{21}t+m_{22}},\qquad [s]W=\frac{sm_{11}+m_{21}}{sm_{12}+m_{22}},\qquad p_N(s,t)=\frac{(s,1)\,N\,(t,1)^T}{(s,1)\,M(W)\,(t,1)^T} .
+\]
+
+Consider a level of a strip with two points. Let $u$ and $v$ be the numbers of paths from $I_0$ to the upper and to the lower point, and $a$ and $b$ the numbers of paths from these points to $I_n$. The
+\emph{left odds} of the level are $u/v$ and the \emph{right odds} are $a/b$. If they are $s$ and $t$, then a random path goes through the upper point with probability $st/(1+st)$. If the strip goes on from this
+level with a word $W$ and $t'$ are the right odds after $W$, then $t=W[t']$, the left odds after $W$ are $[s]W$, and for the pairs inside $W$ we have $\Pro(i_k<i)=p_N(s,t')$. The left odds of level $1$ and the right odds of level $n-1$ are $1$.
+
+A strip can be turned around: the intervals $I_{n-k}+k-s$, $0\le k\le n$, form a strip again. Its paths are the old ones read backwards, upper points stay upper points, and a letter $U$, $L$, $E$, $F$ becomes $L$, $U$, $F$, $E$. For
+a word $W$ let $W^*$ be the word that is read backwards with these exchanges. Then $M(W^*)=M(W)^T$, and the pairs inside $W^*$ are those inside $W$, with left and right exchanged.
+
+\begin{lemma}\label{lem:join}
+Let $V$ and $R$ be words or empty, where the empty word has $V[1]=1$, and let $s=V[1]$ and $t=R[1]$. The strip that consists of $\{0\}$, an interval of two points, the words $V^*$ and $R$, and one more point, has the left odds $s$ and the right odds $t$ at the level between $V^*$ and $R$. Its other
+pairs are those inside $R$ and at the last level of $R$, for the left odds $s$ and the right odds $1$ at the end, and, in the strip that is turned around, those inside $V$ and at the last level of $V$, for the left odds $t$ and the right odds $1$ at the end.
+\end{lemma}
+
+\begin{proof}
+At level $1$ the numbers of paths from $I_0$ are $(1,1)$. So at the level in question they are $(1,1)M(V^*)=(M(V)(1,1)^T)^T$, and the left odds are $V[1]$. The statement about the pairs in $V^*$ follows if one turns the strip around.
+\end{proof}
+
+We measure the distance of two positive numbers by $d(t,t')=|\log(t/t')|$.
+
+\begin{lemma}\label{lem:small}
+Let $W$ be a word with $\det M(W)>0$.
+\begin{enumerate}
+\item[(a)] $d(W[t],W[t'])\le d(t,t')$ and $d([s]W,[s']W)\le d(s,s')$. For numbers in a compact interval in $(0,\infty)$ this is true with a factor $\theta<1$ on the right sides.
+\item[(b)] If $d(s,s')\le\alpha$ and $d(t,t')\le\beta$, then the values of $p_N$ at $(s,t)$ and $(s',t')$ differ by at most $\frac14(\alpha+\beta)$. The same is true for $st/(1+st)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The derivative of $\log W[t]$ with respect to $\log t$ is $m_{11}t/(m_{11}t+m_{12})-m_{21}t/(m_{21}t+m_{22})$. It is positive because of the determinant, and smaller than $1$ because $m_{12}$ and $m_{21}$ are not both $0$. (b) The odds
+$p_N/(1-p_N)$ are the quotient of $(s,1)N(t,1)^T$ and $(s,1)(M(W)-N)(t,1)^T$. The derivatives of the logarithms of these two forms with respect to $\log s$ and $\log t$ lie in $[0,1]$. So the logarithm of the odds changes by at most
+$\alpha+\beta$, and the derivative of a probability $p$ with respect to the logarithm of its odds is $p(1-p)\le\frac14$.
+\end{proof}
+
+\section{Heights}
+
+For $s>0$ and a vector $w=(a,b)$ of positive integers let $f(s,w)=(sa+b)/(s+1)$. This is a weighted mean of $a$ and $b$, so $f(s,w)\ge1$. For a word $W$ with $\det M(W)>0$ let $M'$ be the matrix $M(W)$ divided by the
+greatest common divisor of its entries, $D=\det M'$, and let $z_1$ and $z_2$ be the row sums of $M'$. Put $q_W(s)=D(s+1)/(sz_1+z_2)$. We call $W$ \emph{neutral} if $z_1=z_2=D\ge2$. Then $q_W(s)=1$ for all $s$. For example, $EF$ is
+neutral with $D=3$, and $q_U(s)=(s+1)/(2s+1)$.
+
+\begin{lemma}\label{lem:height}
+Let $w=(a,b)$ be a primitive vector of positive integers, $a/b=W[t']$ with $t'>0$, and let $w'=(a',b')$ be the primitive vector of positive integers with $a'/b'=t'$. Then there is a positive divisor $g$ of $D$ with $M'w'=\frac Dgw$, and for $s'=[s]W$ we have
+$f(s',w')=q_W(s)f(s,w)/g$. If $W$ is neutral, then $a'-b'=\frac Dg(a-b)$.
+\end{lemma}
+
+\begin{proof}
+The vector $D\,M'^{-1}w$ has integer entries, and it is a positive multiple of $(t',1)^T$. So it is $gw'$ with a positive integer $g$, and $M'w'=\frac Dgw$. Since $w$ is primitive, $\frac Dg$ is an integer. Let $(u,v)=(s,1)M'$. Then $s'=u/v$ and $u+v=sz_1+z_2$, so
+\[
+  f(s',w')=\frac{ua'+vb'}{u+v}=\frac{(s,1)M'w'}{sz_1+z_2}=\frac Dg\cdot\frac{sa+b}{sz_1+z_2}=\frac{q_W(s)f(s,w)}g .
+\]
+Let $W$ be neutral and let $(m,D-m)$ and $(m_0,D-m_0)$ be the rows of $M'$. Then $D=m(D-m_0)-(D-m)m_0=D(m-m_0)$, so $m-m_0=1$. The difference of the entries of $M'w'$ is $(m-m_0)(a'-b')=a'-b'$, and it is $\frac Dg(a-b)$.
+\end{proof}
+
+\section{A finite covering}\label{sec:cover}
+
+Let $0<c<\frac12$. A probability $p$ is called \emph{far} if $p\le c$ or $p\ge1-c$. A pair $(s,t)$ of positive numbers is far if $st/(1+st)$ is far. A word $W$ is \emph{valid} for $(s,t')$ if $p_N(s,t')$ is far for every pair inside $W$.
+
+\begin{proposition}\label{prop:cover}
+Let $c=\frac{41}{100}$. There are a list $\W$ of $152$ words with positive determinants, rational numbers $0<s_0<\dots<s_{1199}$, integers $1000=g_0<\dots<g_{28}$, and for $0\le i<1199$ and $0\le k\le28$ finite unions $G(i,k)$ and
+$R(i)$ of closed intervals in $[s_0,s_{1199}]$ with rational ends, which have the following properties. We put $C_i=[s_i,s_{i+1}]$.
+\begin{enumerate}
+\item[(a)] For $s\in C_i$ and $t\in G(i,k)$ the pair $(s,t)$ is far.
+\item[(b)] For every $t\in G(i,k)$ there are a word $W\in\W$, a number $t'>0$ with $t=W[t']$, and an index $k'$ such that for every $s\in C_i$: $W$ is valid for $(s,t')$, there is a $j$ with $[s]W\in C_j$ and $t'\in G(j,k')$, and either $W$ is neutral and
+$k'\le k$, or $q_W(s)g_{k'}\le0.9999\,g_k$.
+\item[(c)] For every $t\in R(i)$ the statement in \textup{(b)} is true with $k=28$.
+\item[(d)] For every real number $r\in[\frac c{1-c},1]$ there are $i,j$ and intervals $[a_1,a_2]\subseteq C_i\cap R(j)$ and $[b_1,b_2]\subseteq C_j\cap R(i)$ with rational ends such that $a_1b_1\le r\le a_2b_2$.
+\end{enumerate}
+\end{proposition}
+
+Here $k$ is a credit. If one goes from $s$, $t$ and $k$ to $[s]W$, $t'$ and $k'$, then by Lemma~\ref{lem:height} the product of the height and $g_k$ does not increase. So the height may grow in some steps, if the credit falls. A neutral word with $g=1$ leaves the height as it is, but it moves the vector away from the direction $(1,1)$.
+
+The words and the sets are in the file \file{cover\_41\_100.txt.gz}. There $s_0=0.122$, $s_{1199}=8.22541$, $g_{k+1}$ is $\frac{21}{20}g_k$, rounded, and the sets $G(i,k)$ consist of $2040839$ intervals. The words have at most $11$ letters and at most five points on a level, and $28$ of them are neutral. The same
+proposition is true for $c=\frac5{12}$ with $1010$ cells $C_i$, $13$ numbers $g_k$, $363670$ intervals (file \file{cover\_5\_12.txt.gz}) and the following $60$ words, of which those in the second list are neutral.
+\begin{center}
+\small\begin{minipage}{0.97\textwidth}\raggedright
+U, L, ELF, EUF, ELLF, ELUF, EULF, EUUF, EELFF, EEUFF, ELEFF, ELLLF, ELLUF, ELULF, ELUUF, EUEFF, EULLF, EULUF, EUULF, EUUUF, EEFLLF, EEFUUF, ELEFLF, ELEFUF, ELLEFF, ELLLLF, ELLLUF, ELLULF, ELLUUF, ELUEFF, ELULUF, ELUULF, ELUUUF, EUEFLF, EUEFUF,
+EULEFF, EULLLF, EULLUF, EULULF, EUUEFF, EUULLF, EUULUF, EUUULF, EUUUUF;\par\smallskip
+EF, EEFF, ELUFU, EULFL, ELUUFL, EULLFU, ELUFEUUF, ELUULFUU, EULFELLF, EULLUFLL, EELFUFUUL, EEUFLFLLU, ELUFEUFUU, ELUULUFLU, EULFELFLL, EULLULFUL.
+\end{minipage}
+\end{center}
+
+\emph{What the programs check.} Fix a cell $C_i$ and a word $W$. For fixed $t'$ the numbers $p_N(s,t')$, $[s]W$ and $q_W(s)$ are quotients of linear functions of $s$ with positive denominators. So they are monotone in $s$, and it is enough to look at the two ends of $C_i$.
+For fixed $s$ the conditions $p_N(s,t')\le c$ and $p_N(s,t')\ge1-c$ are linear inequalities for $t'$. Hence the set of all $t=W[t']$ for which $W$ satisfies (b) contains a finite union of intervals, whose ends one computes from the numbers in the file. The program \file{verify.py} rounds these ends inwards to whole multiples of $10^{-5}$, takes for every $i$ and
+$k$ the union of the intervals over all words, and tests that it contains $G(i,k)$. The program \file{second\_check.py} goes through every interval of $G(i,k)$ from left to right, without rounding, and finds at every point a word with which it can go on. The conditions (c) and (d) are tested in the same two ways. The programs share no code. They read only the
+letters of the words, the numbers $s_i$ and $g_k$ and the ends of the intervals, they compute the matrices by counting paths, and they use only whole numbers and fractions. Both confirm the proposition for both values of $c$. They are written in Python without additional packages and need less than a minute for $\frac5{12}$ and about two minutes for
+$\frac{41}{100}$. For the proof it does not matter how the sets were found. The program \file{cover.c} finds them: it begins with all $t$ that satisfy (a) and takes away what violates (b), until nothing changes.
+
+\section{Proof of Theorem~\ref{thm:rational}}\label{sec:proof}
+
+\begin{lemma}\label{lem:claim}
+Let $c$ be as in Proposition~\ref{prop:cover}, and let $s\in C_i$ and $t\in R(i)$ be rational. Then there is a product $R$ of one or more words of $\W$ with $R[1]=t$ such that all pairs inside $R$ are far for the left odds $s$ and the right odds $1$ at the end, and $([s]R,1)$ is far.
+\end{lemma}
+
+\begin{proof}
+Put $s(0)=s$, $t(0)=t$ and $k_0=28$. By (c), and then by (b), we find words $W_1,W_2,\dots\in\W$ and numbers $t(n)$, $s(n)=[s(n-1)]W_n$ with $t(n-1)=W_n[t(n)]$ and $t(n)\in G(j,k_n)$ for some $j$ with $s(n)\in C_j$. We stop as soon as $t(n)=1$ for some $n\ge1$.
+
+\emph{The process stops.} Let $w(n)=(a(n),b(n))$ be the primitive vector of positive integers with $a(n)/b(n)=t(n)$, let $f(n)=f(s(n),w(n))$ and $F(n)=f(n)g_{k_n}\ge1000$. Let $g$ be the number in Lemma~\ref{lem:height} for the step from $w(n)$ to $w(n+1)$. By this lemma and (b) we have
+$F(n+1)\le F(n)$, further $F(n+1)\le0.9999\,F(n)$ if $W_{n+1}$ does not satisfy the first alternative in (b), and $F(n+1)\le\frac12F(n)$ if it does and $g\ge2$. Steps of the last two kinds occur only finitely often. If the process did not stop, then from some $n$ on all words would be neutral with $g=1$. Then
+$f(n)$ would be constant, and $a(n+1)-b(n+1)=D(a(n)-b(n))$ with $D\ge2$. Since $t(n)\ne1$, the integers $|a(n)-b(n)|\ge1$ would tend to infinity. But $s(n)\in[s_0,s_{1199}]$ and $f(n)\ge\max\{a(n),b(n)\}\min\{s(n),1\}/(s(n)+1)$, so $a(n)$ and $b(n)$ would be bounded, a contradiction.
+
+Let $t(m)=1$ and $R=W_1\cdots W_m$. Then $R[1]=t$. If the right odds at the end of $R$ are $1$, then the left odds before $W_n$ are $s(n-1)$ and the right odds after $W_n$ are $t(n)$. So the pairs inside $W_n$ are far because $W_n$ is valid for $(s(n-1),t(n))$, and the pair at the level after $W_n$ is far by (a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+The proof uses Proposition~\ref{prop:cover} and hence the computation that we described there. For $p=\frac12$ we take two incomparable elements. Let $\frac{41}{100}\le p<\frac12$ be rational and $r=p/(1-p)$, so $\frac c{1-c}\le r<1$. Take $i,j$ and the two intervals from (d). The numbers $s\in[a_1,a_2]$ with $r/s\in[b_1,b_2]$ form the interval from $\max\{a_1,r/b_2\}$ to $\min\{a_2,r/b_1\}$, which
+is not empty. Take a rational $s$ in it and put $t=r/s$. By Lemma~\ref{lem:claim} for $s$, $t$ and $i$ there is a word $R$ with $R[1]=t$, and by the same lemma for $t$, $s$ and $j$ a word $V$ with $V[1]=s$. In the strip of Lemma~\ref{lem:join} the pair at the level between $V^*$ and $R$ has the
+probability $st/(1+st)=r/(1+r)=p$. All other pairs are far, and their smaller probability is at most $c\le p$. So the partial order of this strip has the balance constant $p$.
+
+\emph{Size.} Let $q$ be the denominator of $p$. We take for $s$ the lower end of the interval above. Then $s=a_1$ or $t=b_2$, so one of the numbers $s,t$ belongs to a finite set that does not depend on $p$. The other one then has a numerator and a
+denominator of size $O(q)$. Hence $F(0)=O(q)$ for both words. The steps in the proof of Lemma~\ref{lem:claim} that multiply $F$ by at most $0.9999$ occur $O(\log q)$ times, because $F\ge1000$. In the steps between two of them $|a(n)-b(n)|$ is multiplied by at least $2$, and it is $O(q)$. So there are $O(\log q)$ such steps in a row and
+$O((\log q)^2)$ steps in all, and every word has at most $11$ letters. For the lower bound, $p$ is an integer divided by the number of linear extensions. So this number is a multiple of $q$. In width two a linear extension with $n$ elements is a sequence of $n$ choices between two chains. So $q\le2^n$.
+\end{proof}
+
+\emph{The example $\frac49$.} Here $r=\frac45$, and we choose $s=2$ and $t=\frac25$. Since $U[1]=2$, we can take $V=U$ and $V^*=L$. For $t=\frac25$ the first step is $(2,5)^T=M(L)(2,3)^T$, as in the Euclidean algorithm. The next step uses the common factor of a matrix product: $M(ELF)(1,1)^T=(4,6)^T=2\,(2,3)^T$. So $L[\frac23]=\frac25$ and
+$ELF[1]=\frac23$, and $R=L\,ELF$. The word $V^*R=LLELF$ gives the strip in Figure~\ref{fig:strip}. The pair at the level between $V^*$ and $R$ is $x_2,y_1$, and in Section~\ref{sec:strips} we counted $\Pro(y_1\prec x_2)=\frac8{18}$. For all other pairs the smaller probability is at most $\frac7{18}$.
+
+With the sets of Proposition~\ref{prop:cover} the program \file{verify.py} also finds the words $V$ and $R$ for given numbers, and it counts the linear extensions from the relations of the partial order alone. The balance constant was always the given number. For $p=\frac{41}{100}$ the partial order has $43$ elements, and for
+$p=271828182845904/600000000000001$ it has $120$.
+
+\section{Density and infinite partial orders}\label{sec:dense}
+
+If we do not ask for exact values, then the heights are not needed, and a smaller covering is enough.
+
+\begin{proposition}\label{prop:flat}
+Let $c=\frac{79}{200}$. There are a list $\W'$ of $136$ words with positive determinants, rational numbers $0<s_0<\dots<s_{203}$, and for $0\le i<203$ finite unions $G(i)$ and $R(i)$ of closed
+intervals in $[s_0,s_{203}]$, which have the following properties. Again $C_i=[s_i,s_{i+1}]$.
+\begin{enumerate}
+\item[(a)] For $s\in C_i$ and $t\in G(i)$ the pair $(s,t)$ is far.
+\item[(b)] For every $t\in G(i)\cup R(i)$ there are a word $W\in\W'$ and a number $t'>0$ with $t=W[t']$ such that for every $s\in C_i$: $W$ is valid for $(s,t')$, and there is a $j$ with $[s]W\in C_j$ and $t'\in G(j)$.
+\item[(c)] Statement \textup{(d)} of Proposition~\ref{prop:cover} is true for these $c$, $C_i$ and $R(i)$.
+\item[(d)] For every $t\in G(i)$ there is a word $V$, or the empty word $V$, with $d(V[1],t)\le\log\frac{51}{50}$ such that for every $s\in C_i$ all pairs inside $V$ are far for the left odds $s$ and the right odds $1$ at the end,
+and $([s]V,1)$ is far.
+\end{enumerate}
+\end{proposition}
+
+The sets are in the file \file{cover\_79\_200.txt.gz}, where $s_0=0.135$, $s_{203}=7.53324$ and the sets $G(i)$ consist of $2224$ intervals. The file \file{ends\_79\_200.txt} contains $201$ words $V$ with at most $27$ letters for (d). Both programs confirm the
+proposition in the way that we described in Section~\ref{sec:cover}. The words in $\W'$ have at most $8$ letters and at most five points on a level, and all of them except $U$ and $L$ begin with $E$ and end with $F$.
+
+Let $s\in C_i$ and $t\in R(i)$. As in the proof of Lemma~\ref{lem:claim}, but now without an end, (b) gives words $W_1,W_2,\dots\in\W'$ and numbers with
+\begin{equation}\label{eq:chain}
+  s(0)=s,\quad t(0)=t,\quad t(n-1)=W_n[t(n)],\quad s(n)=[s(n-1)]W_n\qquad(n\ge1)
+\end{equation}
+such that $W_n$ is valid for $(s(n-1),t(n))$, and for each $n\ge1$ there is a $j$ with $s(n)\in C_j$ and $t(n)\in G(j)$. So $(s(n),t(n))$ is far.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+Let $\frac25<p<\frac12$ and $r=p/(1-p)$. By Proposition~\ref{prop:flat}(c), and so by the computation, there are $i,j$, $s\in C_i\cap R(j)$ and $t\in C_j\cap R(i)$ with $st=r$. Take the words in \eqref{eq:chain}, let $V$ be the word in (d) for $s(n)$ and $t(n)$, and $R_n=W_1\cdots W_nV$. If the right odds at the
+end of $R_n$ are $1$, then those after $W_n$ are $V[1]$, and their distance from $t(n)$ is less than $0.0199$. By Lemma~\ref{lem:small}(a) the distance of the right odds after $W_h$ from $t(h)$ is less than $0.0199\,\theta^{n-h}$ for $0\le h\le n$, with a number $\theta<1$ that does not depend on
+$h$ and $n$. In particular $R_n[1]\to t$ for $n\to\infty$. In the same way $(t,s)$ gives words $S_n$ with $S_n[1]\to s$.
+
+Consider the strip of Lemma~\ref{lem:join} for the words $S_n$ and $R_n$. Let $\delta_n$ be the larger one of the distances $d(S_n[1],s)$ and $d(R_n[1],t)$, so $\delta_n\to0$. The pair at the level between $S_n^*$ and $R_n$ has a probability that tends to $st/(1+st)=p$. By Lemma~\ref{lem:small}(a) the
+left odds after $W_h$ have at most the distance $\delta_n$ from $s(h)$. So by Lemma~\ref{lem:small}(b) the probabilities of the pairs inside $W_h$ and at the level after $W_h$ differ by at most $\frac14(\delta_n+0.0199)$ from far ones, and those of the pairs inside $V$ and at the end of $V$ by at
+most $\frac14\delta_n$. The same is true on the left side. Since $0.395+\frac14\cdot0.0199<0.39998$, for all large $n$ the smaller probabilities of all these pairs are less than $\frac25$. Then the balance constant is the smaller probability of the pair in the middle, and it tends to $p$.
+\end{proof}
+
+For Theorem~\ref{thm:real} we need strips that are infinite in both directions. Let $I_k=[l_k,r_k]$, $k\in\ZZ$, be intervals of integers with $l_k<r_k\le l_k+4$ whose ends grow by $0$ or $1$ from $k$ to $k+1$. We assume that infinitely many $I_k$ with $k>0$ have only two points, and that there is a number $Z$ such that
+$l_k$ and $k-r_k$ grow by at least $1$ on any $Z$ consecutive steps. We take elements $x_i$ and $y_j$ for all $i,j\in\ZZ$ with the two chains and, for $k=i+j-1$, the relations $x_i<y_j$ if $i\le l_k$ and $y_j<x_i$ if $i>r_k$.
+
+\begin{lemma}\label{lem:infinite}
+These relations generate a thin partial order $P$ of width two with a connected incomparability graph, and $x_i$ and $y_j$ are incomparable exactly if $l_k<i\le r_k$. Let $m<n$, $I_m=[a,a+1]$ and $I_n=[b,b+1]$. Then the elements $x_{a+1},\dots,x_{b+1}$ and
+$y_{m-a},\dots,y_{n-b}$ form a convex subset $E(m,n)$, which is the partial order of the finite strip $\{a\},I_m,\dots,I_n,\{b+1\}$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:strip}, every path $(i_k)_{k\in\ZZ}$ in the strip gives a linear order of all elements that satisfies the relations, and every point of the strip lies on a path. This proves the statement about incomparable elements. If $x_i$ and $y_j$ are incomparable, then
+$l_k\in[i-4,i-1]$ and $k-r_k\in[j-4,j-1]$ for $k=i+j-1$, and there are at most $4Z$ such $k$ for each $i$ and for each $j$. So $P$ is thin. If $(k,i)$ is a pair, then $(k+1,i)$ or, in the case $l_{k+1}=i$, $(k+1,i+1)$ is a pair, and it has an element in common with $(k,i)$. If one goes on in this way, one comes to
+levels with only one pair. Every element belongs to a pair, for example $x_i$ to one of the last level $k$ with $l_k<i$. So the incomparability graph is connected.
+
+Since $a\in I_{m-1}$ and $b+1\in I_{n+1}$, there is a path with $i_{m-1}=a$ and $i_{n+1}=b+1$. The elements of $E(m,n)$ are consecutive in its linear order, so $E(m,n)$ is convex. The relations between them belong to the levels $m,\dots,n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real}]
+Let $\frac{79}{200}\le p\le\frac12$, and take $r$, $s$ and $t$ as in the last proof. Let $W_1,W_2,\dots$ be the words in \eqref{eq:chain} for $(s,t)$ and $V_1,V_2,\dots$ those for $(t,s)$. We take the strip with $I_0=[0,1]$ in which the words $W_1,W_2,\dots$ follow after level $0$ and the words $\dots,V_2^*,V_1^*$ stand before it.
+At most seven of the words $W_n$ in a row are $U$, because $U[t']=t'+1$ and all $t(n)$ lie in $[0.135,7.54]$, and at most seven in a row are $L$, because $1/L[t']=1/t'+1$. All other words contain $F$. The same is true for the words $V_n$. So Lemma~\ref{lem:infinite} applies.
+
+Let $E_u$ be the set $E(m,n)$ for the level $m$ before $V_u^*$ and the level $n$ after $W_u$. These sets increase, and their union is $P$. So the probabilities in $P$ are the limits of those in $E_u$. In the strip of $E_u$ the right odds after $W_u$ are $1$. As in the last proof, Lemma~\ref{lem:small}(a) shows that for $u\to\infty$ the right odds at level
+$0$ and after $W_h$ tend to $t$ and $t(h)$. In the same way the left odds at level $0$ tend to $s$, and so those after $W_h$ tend to $s(h)$. Hence the pair at level $0$ has the probability $st/(1+st)=p$ in $P$. The probabilities of the pairs inside $W_h$ and after $W_h$ are the values of $p_N$ and of $st/(1+st)$ at
+$(s(h-1),t(h))$ and at $(s(h),t(h))$, and these are far. The same is true on the left side, so $b(P)=p$.
+\end{proof}
+
+\section{The interval $(0.49,\frac12)$ without a computer}\label{sec:hand}
+
+In this section we prove Theorems~\ref{thm:dense} and~\ref{thm:real} for the numbers in $(0.49,\frac12)$ by hand. We only use the words $U$ and $L$, so all levels have two points. Let $(a_j)$ be a finite or a two-sided infinite sequence of positive integers. We take the strip whose word consists of runs of $a_j$
+equal letters, $U$ if $j$ is odd and $L$ if $j$ is even. Let $[0;e_1,e_2,\dots]=1/(e_1+1/(e_2+\cdots))$ and
+\[
+  \lambda_j=[0;a_{j-1},a_{j-2},\dots],\qquad\rho_j=[0;a_{j+1},a_{j+2},\dots],\qquad T_j=a_j+\lambda_j+\rho_j,
+\]
+where for a finite sequence an entry $1$ is added at the end of each of the two continued fractions.
+
+\begin{lemma}\label{lem:value}
+Let the sequence be finite, or infinite with bounded entries. Then the largest one of the smaller probabilities of the pairs from the beginning to the end of the $j$th run is $\frac12(1-D_j)$, where $D_j=|\lambda_j-\rho_j|/T_j$ if $a_j$ is even and $D_j=(1-|\lambda_j-\rho_j|)/T_j$ if $a_j$ is odd.
+\end{lemma}
+
+\begin{proof}
+Let $s$ and $t$ be the left and the right odds of a level. A letter $U$ changes $1/s$ into $1/s+1$ and $t$ into $t-1$, and a letter $L$ does the same with $s$ and $1/t$. By induction from the two ends of a finite sequence, after $i$ letters of the $j$th run we have $1/s=i+\lambda_j$ and $t=a_j-i+\rho_j$ in a run of
+letters $U$, and the same for $s$ and $1/t$ in a run of letters $L$. For infinite sequences this follows from Lemma~\ref{lem:infinite} by a limit, as in the last proof. So the two probabilities are $(i+\lambda_j)/T_j$ and $(a_j-i+\rho_j)/T_j$. The smaller one is $\frac12-|2i-a_j+\lambda_j-\rho_j|/(2T_j)$. Since $|\lambda_j-\rho_j|<1$, it is largest
+for $2i=a_j$ or for one of the two numbers $2i=a_j\pm1$.
+\end{proof}
+
+Now we take infinite sequences with $a_0=2$ for which $(a_1,a_2,\dots)$ and $(a_{-1},a_{-2},\dots)$ are among the sequences $(d_1,d_2,\dots)$ with the following property. \emph{Let $d_0=2$ and $d_1=1$. For $m\ge2$ the pair $(p,e)=(d_{m-2},d_{m-1})$ belongs to a class in Table~\ref{tab:rule}, and $d_m$ is one of the entries that the table allows
+after it.} The letter after an entry $f$ in the table is the class of the next pair $(e,f)$.
+
+\begin{table}
+\small
+\begin{tabular}{clll}
+\toprule
+class & last two entries $p,e$ & entries that may follow & quotient\\
+\midrule
+$A$ & $e=1$ and $p\in\{1,9\}$ & $1A,3F,4C,5F,6C,7F,8C$ & $1.07$ $(4|3)$\\
+$B$ & $e=1$ and $2\le p\le8$ & $1A,3F,4C,5F,6C,7F,8C,9G,10D$ & $1.07$ $(4|3)$\\
+$C$ & $p=1$ and $e\in\{4,6,8\}$ & $3F,4E,5F,6E,7F,8E,9G$ & $1.77$ $(8|7)$\\
+$D$ & $p=1$ and $e=10$ & $2E,3F,4E,5F,6E,7F$ & $1.67$ $(6|5)$\\
+$E$ & $p\ge3$ and $e\in\{2,4,6,8\}$ & $1B$ & no gap\\
+$F$ & $e\in\{3,5,7\}$ & $1B,2E,3F,4E,5F,6E,7F,8E,9G$ & $1.77$ $(8|7)$\\
+$G$ & $e=9$ & $1A,2E,3F,4E,5F,6E,7F$ & $1.67$ $(6|5)$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The rule. The last column is explained in the proof of Lemma~\ref{lem:thick}.}\label{tab:rule}
+\end{table}
+
+\begin{lemma}\label{lem:others}
+In these sequences we have $D_j\ge\frac5{241}>\frac1{50}$ for all $j\ne0$.
+\end{lemma}
+
+\begin{proof}
+Let $e=a_j$, let $x$ be the one of the numbers $\lambda_j,\rho_j$ that is read off towards the entry $a_0$, and $y$ the other one. All entries are at most $10$, so $x$, $y$ and all their tails lie between $\frac1{11}$ and $\frac{11}{12}$. For odd $e$ the value $D_j$ is decreasing in the larger one of $x,y$ and increasing in the smaller one, and for
+even $e$ it is the other way around.
+
+For $e\in\{1,3,5,7\}$ this gives $D_j\ge\frac{23}{1057}$. Let $e=9$. The entry before it is at most $8$ and the entry after it at most $7$, so $x>\frac19$ and $y>\frac18$. If the next entry is $1$, then the one after it is at most $8$, so $y<\frac9{10}$, and otherwise $y<\frac12$. So $D_j\ge\frac5{241}$ if $x\ge y$, and $D_j\ge\frac{19}{901}$ if
+$x<y$. Let $e\in\{2,4,6,8\}$. By the table one neighbour of $e$ is $1$ and the other one is at least $3$. So one of the numbers $x,y$ is larger than $\frac{12}{23}$ and the other one smaller than $\frac{11}{34}$, and $D_j\ge\frac{155}{6917}$. Let $e=10$. The two entries before it are a number from $2$ to $8$ and $1$, so $x>\frac23$. An
+entry $2$ after it is followed by $1$, so $y<\frac25$, and $D_j\ge\frac2{83}$. The number $\frac5{241}$ is the smallest of these bounds.
+\end{proof}
+
+Let $K$ be the set of all numbers $[0;d_1,d_2,\dots]$ from sequences that follow the rule, and for a class $X$ let $T_X$ be the set of all $[0;d_m,d_{m+1},\dots]$ from such sequences with $(d_{m-2},d_{m-1})$ in $X$. These sets are compact, $K=\{1/(1+t):t\in T_B\}$, and
+\begin{equation}\label{eq:union}
+  T_X=\bigcup_{fX'}\Bigl\{\frac1{f+t}:t\in T_{X'}\Bigr\},
+\end{equation}
+where $fX'$ runs through the row of $X$. The largest element of $T_X$ comes from the smallest $f$ and the smallest element of $T_{X'}$, and the smallest element from the largest $f$ and the largest element of $T_{X'}$. So $u=\min T_A$ is $[0;8,3,9,1,8,3,9,1,\dots]$, which means that $233u^2+230u-31=0$ and $u=0.120156\dots$, and all other smallest and
+largest elements follow from $u$ in a few steps. For example, $\max T_A=\max T_B=1/(1+u)$. Table~\ref{tab:intervals} contains for each set in \eqref{eq:union} the interval from $1/(f+\max T_{X'})$ to $1/(f+\min T_{X'})$.
+
+\begin{table}
+\small
+\begin{tabular}{rcc@{\qquad}rcc@{\qquad}rcc}
+\toprule
+$1A$ & $0.528337$ & $0.892732$ & $4C$ & $0.231349$ & $0.243838$ & $7F$ & $0.126386$ & $0.140824$\\
+$1B$ & $0.528337$ & $0.912246$ & $4E$ & $0.203573$ & $0.220832$ & $8C$ & $0.120157$ & $0.123440$\\
+$2E$ & $0.343378$ & $0.395517$ & $5F$ & $0.169140$ & $0.196037$ & $8E$ & $0.112205$ & $0.117256$\\
+$3F$ & $0.255608$ & $0.322468$ & $6C$ & $0.158166$ & $0.163905$ & $9G$ & $0.101084$ & $0.109572$\\
+& & & $6E$ & $0.144671$ & $0.153178$ & $10D$ & $0.096195$ & $0.098752$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The intervals that belong to the entries of Table~\ref{tab:rule}.}\label{tab:intervals}
+\end{table}
+
+Let $C$ be a compact set of real numbers with more than one point. The components of $[\min C,\max C]\setminus C$ are the \emph{gaps} of $C$. We list them in an order in which their lengths do not increase. The two components of $[\min C,\max C]\setminus(G_1\cup\dots\cup G_n)$ that touch the gap $G_n$ are its \emph{bridges}. The \emph{thickness}
+$\tau(C)$ is the infimum of the quotients $|I|/|G_n|$ of the lengths over all $n$ and both bridges $I$ of $G_n$ \cite[Definition~1]{FY}. The following lemma is due to Newhouse \cite{New}, see \cite[Theorem~2]{FY} for compact sets and \cite{Ast} for sets of continued fractions.
+
+\begin{lemma}[Newhouse]\label{lem:newhouse}
+Let $C_1$ and $C_2$ be compact sets of real numbers with $\tau(C_1)\tau(C_2)>1$, such that neither of them lies in a component of the complement of the other. Then $C_1\cap C_2\ne\emptyset$.
+\end{lemma}
+
+We may also list the gaps in another order: \emph{if all quotients for some list of all gaps are at least $\tau$, then $\tau(C)\ge\tau$.} For let $I$ be a bridge of a gap $G$ in the order by length, say on its right side. If $I$ ends at $\max C$, then the right bridge of $G$ in the other list is contained in $I$. Otherwise $I$ ends at a gap
+$G'$ with $|G'|\ge|G|$, and $I$ contains the right bridge of $G$ or the left bridge of $G'$ in the other list, namely of the one that comes later there. In all cases $|I|\ge\tau|G|$.
+
+\begin{lemma}\label{lem:thick}
+The thickness of $K$ is larger than $1.06$, and all gaps of $K$ are shorter than $0.206$. Moreover $0.528<\min K<0.529$ and $0.912<\max K<0.913$.
+\end{lemma}
+
+\begin{proof}
+The last statement follows from $K=\{1/(1+t):t\in T_B\}$. Let $d_1,\dots,d_k$, $k\ge1$, follow the rule, and let $X$ be the class of $(d_{k-1},d_k)$. The numbers in $K$ that begin with these entries are the image of $T_X$ under the map
+\[
+  \varphi(t)=[0;d_1,\dots,d_{k-1},d_k+t]=\frac{A+A't}{Q+Q't},\qquad\frac AQ=[0;d_1,\dots,d_k],\quad\frac{A'}{Q'}=[0;d_1,\dots,d_{k-1}],
+\]
+where $0<Q'\le Q$ and $|A'Q-AQ'|=1$. The gaps of $K$ are the images under these maps of the gaps between neighbouring intervals of the row $X$. We list them by increasing $k$, and for each sequence $d_1,\dots,d_k$ by decreasing length before the map. Then the bridges of the gap $\varphi((t_1,t_2))$ are $\varphi([t_0,t_1])$ and
+$\varphi([t_2,t_3])$, where $[t_0,t_1]$ reaches from $t_1$ down to the next longer gap in the row, or to $\min T_X$ if there is none, and $[t_2,t_3]$ reaches in the same way up from $t_2$. Since $|\varphi(t)-\varphi(t')|=|t-t'|/((Q+Q't)(Q+Q't'))$, the two quotients are, with $\sigma=Q'/Q\in(0,1]$,
+\begin{equation}\label{eq:quotients}
+  \frac{t_1-t_0}{t_2-t_1}\cdot\frac{1+\sigma t_2}{1+\sigma t_0}\ge\frac{t_1-t_0}{t_2-t_1}\quad\text{and}\quad
+  \frac{t_3-t_2}{t_2-t_1}\cdot\frac{1+\sigma t_1}{1+\sigma t_3}\ge\frac{t_3-t_2}{t_2-t_1}\cdot\frac{1+t_1}{1+t_3}.
+\end{equation}
+In the classes $A$ and $B$ we have $d_k=1$, hence $Q\le2Q'$ and $\sigma\ge\frac12$, and the first factor $(1+\sigma t_2)/(1+\sigma t_0)$ is at least $(2+t_2)/(2+t_0)$. With Table~\ref{tab:intervals} this gives lower bounds for the quotients of the $39$ gaps in the rows of Table~\ref{tab:rule}. The last column of that table contains for each class the smallest bound, rounded down,
+and the entries beside its gap. For example, for the class $A$ and the gap between $4$ and $3$ we have $t_1=0.243838$ and $t_2=0.255608$. The neighbouring gaps are longer, so $t_0=0.231349$ and $t_3=0.322468$, and the bounds are $1.07\dots$ and $5.3\dots$. So all quotients are larger than $1.06$. The maps $\varphi$ do not increase distances, and the longest gap in the rows, the one between
+$3$ and $1$ in the classes $A$ and $B$, has the length $0.528337-0.322468<0.206$, up to rounding.
+\end{proof}
+
+\begin{lemma}\label{lem:all}
+For every $D$ with $0<D<\frac1{50}$ there are $\lambda,\rho\in K$ with $(\lambda-\rho)/(2+\lambda+\rho)=D$.
+\end{lemma}
+
+\begin{proof}
+Let $C_1=\{(1-D)\lambda-2D:\lambda\in K\}$ and $C_2=\{(1+D)\rho:\rho\in K\}$. Both have the thickness of $K$. Let $m=\min K$ and $M=\max K$. Then $M-m>0.38$ and $2+m+M<3.45$, so $\max C_1-\min C_2=(M-m)-D(2+m+M)>0.3$. Hence $\min C_1<\min C_2<\max C_1<\max C_2$. The distance of the smallest and the largest element is larger than $0.98\cdot0.38>0.37$ for both sets, and all
+their gaps are shorter than $1.02\cdot0.206<0.22$. So neither set lies in a component of the complement of the other. By Lemma~\ref{lem:newhouse} they have a common element $(1-D)\lambda-2D=(1+D)\rho$, which means that $\lambda-\rho=D(2+\lambda+\rho)$.
+\end{proof}
+
+Let $0.49<p<\frac12$ and $D=1-2p$, so $0<D<\frac1{50}$. Take $\lambda$ and $\rho$ from Lemma~\ref{lem:all} and a sequence with $a_0=2$, $\lambda_0=\lambda$ and $\rho_0=\rho$. Then $D_0=D$, all other $D_j$ are larger than $\frac1{50}$, and by Lemma~\ref{lem:value} the infinite thin partial order of its strip has the balance constant $\frac12(1-D)=p$. This proves
+Theorem~\ref{thm:real} for these $p$.
+
+For Theorem~\ref{thm:dense} let $h\ge1$. After $a_h$ we continue the sequence with $3,1,1,1,\dots$ if $(a_{h-1},a_h)$ is of class $C$ or $D$, and with $1,1,1,\dots$ otherwise, and we do the same on the left side. The new sequence follows the rule, and its value $D_0^{(h)}$ tends to $D$ for $h\to\infty$. Fix an $h$ with $D_0^{(h)}<\frac5{241}$ and keep only $n$ of the final
+entries $1$ on both sides. For an entry $1$ of this finite sequence whose neighbours are all $1$, the numbers $\lambda_j$ and $\rho_j$ lie in $[\frac12,1]$, so $D_j\ge\frac16$. The number of the other entries does not depend on $n$, and their values $D_j$ tend to those of the infinite sequence for $n\to\infty$. So for all large $n$ the entry $a_0$ has the smallest value, and the
+balance constants of the finite partial orders tend to $\frac12(1-D_0^{(h)})$. These numbers tend to $p$ for $h\to\infty$. \qed
+
+This use of thickness, or of the similar lemmas of Hall \cite{Hall}, is the usual one in proofs that the Lagrange spectrum contains a half-line, see \cite[Section~1]{Mat}. There the central entry is large, and here it is $2$. The programs also check the numbers in this section.
+
+\section{Fixed width}
+
+For two partial orders $P$ and $P'$ let $P\oplus P'$ be their linear sum, in which every element of $P$ is below every element of $P'$. A random linear extension of $P\oplus P'$ consists of independent random linear extensions of $P$ and of $P'$. So $b(P\oplus P')=\max\{b(P),b(P')\}$, and the width of $P\oplus P'$ is the larger one of the two widths.
+
+\begin{proof}[Proof of Corollary~\ref{cor:width}]
+The disjoint union of chains with $1,2,4,\dots,2^{w-1}$ elements has width $w$ and $(2^w-1)!/(1!\,2!\,4!\cdots(2^{w-1})!)$ linear extensions. This number is odd by Kummer's theorem, since no carries occur if one adds $1,2,4,\dots,2^{w-1}$ in base $2$. So no pair has the probability $\frac12$, and $\beta_w<\frac12$. (Correia \cite{Cor} uses the same partial orders for the same purpose.) Let
+$p$ be a rational number with $\beta_w<p\le\frac12$ and $p\ge\frac{41}{100}$. There are a partial order $P$ of width $w$ with $b(P)<p$ and, by Theorem~\ref{thm:rational}, a partial order $P'$ of width two with $b(P')=p$. So $P\oplus P'$ has width $w$ and the balance constant $p$. By the theorem of Aires \cite[Theorem~1]{Aires} we have
+$\beta_w\ge\frac{41}{100}$ for all sufficiently large $w$, and $\B_w$ is always a set of rational numbers in $[\beta_w,\frac12]$.
+\end{proof}
+
+\section{Open questions}\label{sec:open}
+
+\emph{The length of the interval.} What is the largest $\epsilon$ in Brightwell's question? By Theorem~\ref{thm:dense} it is at least $\frac1{10}$ for $\B$ and $\B_2$, and by the result of Ye \cite{Ye} it is at most $\frac12-0.34884237\dots$ for $\B_2$. We made some experiments in floating point arithmetic, which prove nothing. For a number $c$ we listed, ordered by the
+number of letters, the products $R$ of words with at most $8$ letters and at most $5$ points on a level for which there are left odds $s$ such that all pairs inside $R$ and at the end of $R$ have smaller probabilities of at most $c$. Then we combined them in pairs as in Lemma~\ref{lem:join}. In this way we found balance constants of width two in each of the
+$51$ intervals of length $0.001$ from $0.349$ to $0.4$ and in twelve intervals of length $10^{-8}$ that begin at numbers from $0.348845$ to $0.39$. So we have not seen a gap in this range. For $c=0.3488434595927$ the number of these products with at most $n$ letters grows linearly up to $n=400$, where it is $3498$. For $c=0.3488434595928$ there are at least $100000$
+with at most $66$ letters. The limit $0.34884345959279\dots$ of the balance constants in a family of Dolores-Cuenca and Mendoza-Cortes \cite{DM} lies between these two numbers.
+
+\emph{Rational numbers.} Which rational numbers between $\frac13$ and $\frac{41}{100}$ are balance constants? The proof in Section~\ref{sec:proof} seems to end a little below $\frac{41}{100}$. If $t$ is close to $1$, then a word that is not neutral increases the height, unless $g>1$ in Lemma~\ref{lem:height}. So one needs arbitrarily long products of neutral words in which all pairs are far.
+In a similar experiment with neutral products of at most $15$ letters there were such products for $c=0.405$, but not for $c=0.404$. Do $O(\log q)$ elements suffice in Theorem~\ref{thm:rational}?
+
+\emph{Small widths.} From which $w$ on does $\B_w$ contain all rational numbers in $(\beta_w,\frac12]$? The bound that follows from the work of Aires is enormous. For $w=2$ this is false, because $\frac13$ is an isolated point of $\B_2$ \cite[Theorem~1.4]{Sah}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Agu}
+A. Aguilera, A gap above one third in the balance constants of finite posets, preprint, 2026,
+\href{https://arxiv.org/abs/2612.27594}{arXiv:2612.27594}.
+
+\bibitem{Aires}
+M. Aires, Proof of the Kahn-Saks conjecture, preprint, 2026,
+\href{https://arxiv.org/abs/2609.30895}{arXiv:2609.30895}.
+
+\bibitem{ABCH}
+M. Aires, M. Bai, S. H. Chan, and S. Heilman, A formal verification of the $1/3$-$2/3$ conjecture and the Brightwell-Sah
+conjecture, preprint, 2026, \href{https://hexagonmath.org/abs/2612.03278v1}{hexagon:2612.03278}.
+
+\bibitem{Ast}
+S. Astels, Cantor sets and numbers with restricted partial quotients,
+\href{https://doi.org/10.1090/S0002-9947-99-02272-2}{\emph{Trans. Amer. Math. Soc.} \textbf{352} (2000), 133-170}.
+
+\bibitem{Br88}
+G. Brightwell, Linear extensions of infinite posets,
+\href{https://doi.org/10.1016/0012-365X(88)90087-8}{\emph{Discrete Math.} \textbf{70} (1988), 113-136}.
+
+\bibitem{Br99}
+G. Brightwell, Balanced pairs in partial orders,
+\href{https://doi.org/10.1016/S0012-365X(98)00311-2}{\emph{Discrete Math.} \textbf{201} (1999), 25-52}.
+
+\bibitem{BFT}
+G. R. Brightwell, S. Felsner, and W. T. Trotter, Balancing pairs and the cross product conjecture,
+\href{https://doi.org/10.1007/BF01110378}{\emph{Order} \textbf{12} (1995), 327-349}.
+
+\bibitem{CP}
+S. H. Chan and I. Pak, Linear extensions and continued fractions, \emph{European J. Combin.} \textbf{122} (2024), 104018,
+\href{https://arxiv.org/abs/2401.09723}{arXiv:2401.09723}.
+
+\bibitem{CPsurvey}
+S. H. Chan and I. Pak, Linear extensions of finite posets, \emph{EMS Surv. Math. Sci.}, published online, 2025,
+\href{https://arxiv.org/abs/2311.02743}{arXiv:2311.02743}.
+
+\bibitem{Cor}
+T. Correia, Compact balance spectra, stabilized sub-half fibres and three eventual $1/3$ equality types for cover-forest posets,
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.24866116}{doi:10.5281/zenodo.24866116}.
+
+\bibitem{DM}
+E. Dolores-Cuenca and J. L. Mendoza-Cortes, Serendipitous posets with small balance constants, preprint, 2026,
+\href{https://arxiv.org/abs/2612.29035}{arXiv:2612.29035}.
+
+\bibitem{FY}
+K. Falconer and A. Yavicoli, Intersections of thick compact sets in $\mathbb R^d$, \emph{Math. Z.} \textbf{301} (2022), 2291-2315,
+\href{https://arxiv.org/abs/2102.01186}{arXiv:2102.01186}.
+
+\bibitem{Hall}
+M. Hall, On the sum and product of continued fractions,
+\href{https://doi.org/10.2307/1969389}{\emph{Ann. of Math.} (2) \textbf{48} (1947), 966-993}.
+
+\bibitem{Hei}
+S. Heilman, The 1/3-2/3 conjecture by early prefixes and conditional insertion, preprint, 2026,
+\href{https://hexagonmath.org/abs/2612.02085}{hexagon:2612.02085}.
+
+\bibitem{Hug}
+T. B. Hughes, Quantitative barrier sharpening, series-parallel gap, contested-upset packing, and majority cycles for the 1/3-2/3 poset
+balance conjecture, preprint, 2026, \href{https://doi.org/10.5281/zenodo.25108799}{doi:10.5281/zenodo.25108799}.
+
+\bibitem{KS}
+N. Kravitz and A. Sah, Linear extension numbers of $n$-element posets, \emph{Order} \textbf{38} (2021), 49-66,
+\href{https://arxiv.org/abs/1906.06036}{arXiv:1906.06036}.
+
+\bibitem{Lin}
+N. Linial, The information-theoretic bound is good for merging,
+\href{https://doi.org/10.1137/0213049}{\emph{SIAM J. Comput.} \textbf{13} (1984), 795-801}.
+
+\bibitem{Mat}
+C. Matheus, The Lagrange and Markov spectra from the dynamical point of view, Lecture Notes in Math. 2213, Springer, 2018, 259-291,
+\href{https://arxiv.org/abs/1703.01748}{arXiv:1703.01748}.
+
+\bibitem{New}
+S. E. Newhouse, The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms,
+\href{https://doi.org/10.1007/BF02684771}{\emph{Inst. Hautes \'Etudes Sci. Publ. Math.} \textbf{50} (1979), 101-151}.
+
+\bibitem{Sah}
+A. Sah, Improving the $\frac13$-$\frac23$ conjecture for width two posets, \emph{Combinatorica} \textbf{41} (2021), 99-126,
+\href{https://arxiv.org/abs/1811.01500}{arXiv:1811.01500}.
+
+\bibitem{Sch}
+S. Schubr, Balance constants of hereditary classes of posets and the gold partition conjecture, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25313100}{doi:10.5281/zenodo.25313100}.
+
+\bibitem{Ye}
+Z. Ye, The sharp balance gap for width-two posets, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25435625}{doi:10.5281/zenodo.25435625}.
+
+\end{thebibliography}
+
+\end{document}

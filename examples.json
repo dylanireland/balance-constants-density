@@ -1,0 +1,75 @@
+{
+ "about": "words V (left) and R (right) as in Lemma 3.1; the balance constant of the partial order is value",
+ "examples": [
+  {
+   "value": "4/9",
+   "left": "U",
+   "right": "LELF"
+  },
+  {
+   "value": "5/12",
+   "left": "ELUFLLL",
+   "right": "EULLFEFULEFUUU"
+  },
+  {
+   "value": "417/1000",
+   "left": "ELLFEFLELFEUFLEEUFFL",
+   "right": "EUULLFUUUEFEELFFUEELFFEUFEFEEFFLLL"
+  },
+  {
+   "value": "31/74",
+   "left": "L",
+   "right": "EUFEFLULEUFLEEUFFL"
+  },
+  {
+   "value": "3/7",
+   "left": "LEFL",
+   "right": "EUULFUEFL"
+  },
+  {
+   "value": "5/11",
+   "left": "EFLLL",
+   "right": "EFU"
+  },
+  {
+   "value": "49/100",
+   "left": "LLUELUFLLL",
+   "right": "UEUFEEFFEFLLL"
+  },
+  {
+   "value": "99999/200000",
+   "left": "LLUU",
+   "right": "UEFUEUFEULLFUEULLFULEULULFUUULULEUFELEFFEEUFFLELUUFLUELFEULFEFUUU"
+  },
+  {
+   "value": "4200001/10000000",
+   "left": "LUUUELFEULFUUU",
+   "right": "EULFLLLEFEUFEFLLLEEFFUEULLFEUFEELFFUEFUEFELFEEUFFLULUELUFEELFFEFULEEUFFL"
+  },
+  {
+   "value": "123456789/280000001",
+   "left": "LLLEUFEFLLL",
+   "right": "UUEFELUFLUEELFFEUULFLEULFEEUFFLEUFEFLLLEFEUFEFLLLEUEFLFUEFUELUFELFUUUELEFFEFUUUEELFFEFUUU"
+  },
+  {
+   "value": "271828182845904/600000000000001",
+   "left": "LUEFELFEFEUFELFEFULEFUUU",
+   "right": "EFEUUEFFUULEUULLFEFEFUUUEFEFELLUUFLLELFEEUFFLUEEFFLLLEULFEUFEEFFLLLEEFFEULULFUEFLEUFELFUEFLLLEUFEELFFEUFLEUFLEUEFLFUEFEELFFULLELFEFEFULEEUFFLUELUFLLL"
+  },
+  {
+   "value": "41/100",
+   "left": "LLEUFLEEEUFFFLUELULFEEFFUEFU",
+   "right": "UEFLUUULEFUUU"
+  },
+  {
+   "value": "4100001/10000000",
+   "left": "EEFFLLL",
+   "right": "EFELFEEEFFUFELFEUEFFLUEFELEEFFFULLLUUEUULLFULEEFUFLEULUFEELFFEFUUU"
+  },
+  {
+   "value": "16/39",
+   "left": "LEFL",
+   "right": "EEUFFUULEFUUU"
+  }
+ ]
+}

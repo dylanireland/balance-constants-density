@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Every rational number in [0.41, 1/2] is a balance constant"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  In 1999 Brightwell asked whether the balance constants of partial orders are dense in an interval with right
+  end 1/2 and whether they contain every rational number of some interval. This repository has a paper which
+  proves that every rational number in [0.41, 1/2] is the balance constant of a finite partial order of width
+  two, that these constants are dense in (2/5, 1/2), and that every real number in [0.395, 1/2] is the balance
+  constant of an infinite thin partial order. The proof uses a finite covering statement, and two programs
+  with separate code check it. Not peer reviewed. The programs and the data are under the MIT License. The
+  paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - balance constant
+  - linear extension
+  - poset
+  - 1/3-2/3 conjecture
+  - continued fraction
