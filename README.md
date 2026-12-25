@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07613](https://hexagonmath.org/2612.07613).
 
 In 1999 Graham Brightwell asked how certain numbers, the balance constants of partial orders, are distributed just
 below 1/2 [1]. The paper in this repository, [paper.tex](paper.tex), shows that every fraction between 0.41 and 1/2 is
