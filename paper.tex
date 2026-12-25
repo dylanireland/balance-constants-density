@@ -40,7 +40,9 @@ two orders with probability at least $b$ in a random linear extension. Brightwel
 an interval $(1/2-\epsilon,1/2)$ and whether they contain all rational numbers of some interval, also for width two and for infinite
 thin partial orders. We prove that every rational number in $[0.41,1/2]$ is the balance constant of a finite partial order of width
 two, that these constants are dense in $(2/5,1/2)$, and that every real number in $[0.395,1/2]$ is the balance constant of an infinite
-thin partial order. By a theorem of Aires it follows that for all large $w$ the balance constants of width $w$ are the rational
+thin partial order. Density in an interval with right end $1/2$ was shown shortly before by Chen, which the first version of this paper did
+not know.
+By a theorem of Aires it follows that for all large $w$ the balance constants of width $w$ are the rational
 numbers of an interval with right end $1/2$, except possibly its left end. This answers a part of a question of Sah. The proofs write
 vectors of two integers as products of small matrices, as in the Euclidean algorithm. That a suitable matrix always exists is a
 finite covering statement, which two programs with separate code checked in whole numbers. For $(0.49,1/2)$ we also prove density
@@ -88,7 +90,15 @@ other than $\frac13$ are larger than $0.34884237\dots$, and this number is a lim
 orders there are preprints which show that $\frac12$ is the only limit point of the balance constants: the series-parallel ones
 \cite[Proposition~11]{Hug} and those whose cover graph is a forest \cite{Cor}. Schubr \cite{Sch} shows that a class which is closed under
 taking induced suborders has a limit point below $\frac12$ if and only if it contains all Fibonacci partial orders, and that $(3-\sqrt5)/2$ is
-a limit point then. We know of no earlier result on density or on rational numbers.
+a limit point then.
+
+Density just below $\frac12$ was found shortly before this paper. A preprint of Chen \cite{Chen}, dated 28 November 2026, shows that the
+balance constants of the finite partial orders of width two in which every element is incomparable to at most six others are dense in
+$[\frac{99}{224},\frac12]$, and that for every $w\ge2$ there is an interval with right end $\frac12$ in which the balance constants of the
+finite partial orders of width $w$ are dense, with a bound on the number of incomparable elements. This answers the question of Brightwell
+quoted above, also for $\B_2$. The first version of this paper did not know that preprint. New here are the statement that an interval
+contains every rational number as a balance constant, the density between $\frac25$ and $\frac{99}{224}$, and the statement on every real
+number for infinite thin partial orders. We know of no earlier result on rational numbers.
 
 \subsection{Results}
 
@@ -577,6 +587,10 @@ S. H. Chan and I. Pak, Linear extensions and continued fractions, \emph{European
 \bibitem{CPsurvey}
 S. H. Chan and I. Pak, Linear extensions of finite posets, \emph{EMS Surv. Math. Sci.}, published online, 2025,
 \href{https://arxiv.org/abs/2311.02743}{arXiv:2311.02743}.
+
+\bibitem{Chen}
+X. Chen, An interval of accumulation points for the balance constants of finite posets, preprint, 28 November 2026,
+\url{https://github.com/Qalaisa/random-linear-extensions}.
 
 \bibitem{Cor}
 T. Correia, Compact balance spectra, stabilized sub-half fibres and three eventual $1/3$ equality types for cover-forest posets,
