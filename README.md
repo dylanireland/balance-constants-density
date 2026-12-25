@@ -49,6 +49,12 @@ The paper proves:
 
 How far down these statements go is open.
 
+**Density was found earlier.** Xiyu Chen showed in a preprint of 28 November 2026,
+[random-linear-extensions](https://github.com/Qalaisa/random-linear-extensions), that these numbers come as close as one
+likes to every number between 99/224 = 0.442 and 1/2, already for width two and with at most six undecided partners
+for every task. The first version of this paper did not know that. New here are the statement about every fraction, the
+range from 2/5 to 99/224, and the statement about infinite thin partial orders.
+
 ## An example
 
 The number 4/9 comes from seven tasks x1, ..., x5, y1, y2. The rules are x1 before x2 before x3 before x4 before x5,
